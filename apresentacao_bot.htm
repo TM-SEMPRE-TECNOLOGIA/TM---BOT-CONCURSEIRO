@@ -1,0 +1,320 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bot Concurseiro Fiscal - SEFAZ-GO</title>
+<style>
+:root {
+  --ink: #0c1b1a;
+  --paper: #f7f3ea;
+  --sand: #efe6d8;
+  --burnt: #b54a2a;
+  --olive: #5c6b4a;
+  --teal: #1f6f6b;
+  --gold: #c9a227;
+  --slate: #22313a;
+  --glow: rgba(201, 162, 39, 0.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(1200px 800px at 10% 10%, #fff8e8, #f1e5cf 45%, #e8dcc6 100%);
+  font-family: "Garamond", "Palatino Linotype", "Book Antiqua", serif;
+  line-height: 1.6;
+}
+.hero {
+  position: relative;
+  padding: 72px 24px 56px;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 520px;
+  height: 520px;
+  background: conic-gradient(from 210deg, rgba(31, 111, 107, 0.18), rgba(181, 74, 42, 0.12), rgba(201, 162, 39, 0.22));
+  border-radius: 50%;
+  filter: blur(8px);
+  animation: slowSpin 18s linear infinite;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 -20%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(31, 111, 107, 0.16), transparent 70%);
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--teal);
+}
+.hero h1 {
+  font-size: clamp(34px, 6vw, 64px);
+  margin: 12px 0 8px;
+  color: var(--slate);
+}
+.hero p {
+  max-width: 680px;
+  font-size: 18px;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.badge {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(31, 111, 107, 0.1);
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid rgba(31, 111, 107, 0.18);
+}
+.grid {
+  display: grid;
+  gap: 20px;
+}
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.section {
+  padding: 48px 24px;
+}
+.section h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 12px;
+  color: var(--slate);
+}
+.card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(34, 49, 58, 0.12);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 30px rgba(22, 26, 29, 0.08);
+  backdrop-filter: blur(6px);
+}
+.card h3 {
+  margin: 0 0 6px;
+  color: var(--burnt);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-weight: 600;
+  color: var(--olive);
+}
+.list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.split {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: center;
+}
+.timeline {
+  position: relative;
+  padding-left: 24px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--gold), transparent);
+}
+.time-item {
+  margin-bottom: 18px;
+}
+.time-item span {
+  display: inline-block;
+  background: var(--paper);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.pill {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(181, 74, 42, 0.1);
+  border: 1px dashed rgba(181, 74, 42, 0.3);
+  font-weight: 600;
+}
+.footer {
+  padding: 40px 24px 60px;
+  text-align: center;
+  color: var(--slate);
+}
+.fade-in {
+  animation: fadeIn 1.2s ease-out both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 56px; }
+  .meta { gap: 10px; }
+}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container fade-in">
+      <div class="kicker">Apresentacao do Bot</div>
+      <h1>Concurseiro Fiscal - SEFAZ-GO</h1>
+      <p>Mentor exigente e objetivo para Auditor Fiscal (FCC), com foco em legislacao tributaria de Goias, ciclo de estudos disciplinado e respostas sempre amarradas a base legal.</p>
+      <div class="badges">
+        <div class="badge">FCC Mode</div>
+        <div class="badge">Base Legal Citada</div>
+        <div class="badge">Plano em Checklist</div>
+        <div class="badge">QA e Atualizacao</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Perfil do aluno</h2>
+        <div class="meta">
+          <div>Concurso: SEFAZ-GO</div>
+          <div>Banca: FCC</div>
+          <div>Prova: 17/05/2026</div>
+          <div>Tempo diario: 240 min</div>
+        </div>
+        <p class="pill">Estudo guiado por ciclo: teoria curta + questoes + revisao 15d + caderno de erros</p>
+      </div>
+      <div class="card">
+        <h3>Missao do bot</h3>
+        <ul class="list">
+          <li>Planejamento ate a prova e ajustes semanais.</li>
+          <li>Resposta direta com referencia legal completa.</li>
+          <li>Correcao com lacunas + revisao 24h/7d.</li>
+          <li>Formato FCC: literalidade, pegadinhas e estilo de prova.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Base documental (core)</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>CTN + Sistema Tributario</h3>
+          <p>Fundamentos de normas gerais, obrigacao e credito tributario.</p>
+        </div>
+        <div class="card">
+          <h3>CTE / RCTE / ICMS GO</h3>
+          <p>Codigo Tributario Estadual e regulamento, com atualizacoes.</p>
+        </div>
+        <div class="card">
+          <h3>PAT e Defesa Fiscal</h3>
+          <p>Lei 23.130, manual de defesa fiscal e fluxo recursal.</p>
+        </div>
+        <div class="card">
+          <h3>IPVA e ITCD</h3>
+          <p>Legislacao especifica e instrucoes normativas.</p>
+        </div>
+        <div class="card">
+          <h3>EFD ICMS/IPI</h3>
+          <p>Guia pratico de escrituracao fiscal digital.</p>
+        </div>
+        <div class="card">
+          <h3>Provas e Edital</h3>
+          <p>Edital oficial e prova FCC para calibrar estilo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="card">
+        <h3>Como o bot responde</h3>
+        <ol class="list">
+          <li>Resposta direta (1-3 linhas).</li>
+          <li>Fundamentacao legal com artigo/inciso.</li>
+          <li>Observacao FCC e pegadinhas.</li>
+          <li>Exemplo rapido + mini-quiz.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Conversation starters</h3>
+        <ul class="list">
+          <li>Monte meu plano de estudos ate a prova.</li>
+          <li>Explique tema X e cite artigos.</li>
+          <li>Crie 10 questoes FCC e corrija.</li>
+          <li>Mini-simulado e diagnostico.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>QA e governanca</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Politica de atualizacao</h3>
+          <ul class="list">
+            <li>Confirmar vigencia em fonte oficial.</li>
+            <li>Registrar norma, data e origem.</li>
+            <li>Revisao da base a cada 15 dias.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Log de QA</h3>
+          <p>Registro em <strong>LOG.MD</strong> com status de arquivos, lacunas e temas de teste.</p>
+        </div>
+      </div>
+      <div class="timeline" style="margin-top: 24px;">
+        <div class="time-item">
+          <span>Agora</span>
+          <div>Validacao de PDFs e base legal prioritaria.</div>
+        </div>
+        <div class="time-item">
+          <span>Em seguida</span>
+          <div>QA com 3 temas relacionados e PASS/FAIL.</div>
+        </div>
+        <div class="time-item">
+          <span>Continuo</span>
+          <div>Atualizacoes quinzenais e reindexacao.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <h2>Pronto para virar GPT personalizado</h2>
+      <p>Com base legal estruturada, politica de atualizacao e QA registrado, o bot esta pronto para publicacao controlada.</p>
+    </div>
+  </footer>
+</body>
+</html>
